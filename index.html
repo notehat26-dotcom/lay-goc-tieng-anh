@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Lấy Gốc Tiếng Anh 90 Ngày — Ngày 1 Chuyên Sâu</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-soft: #eef2ff;
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --accent: #0f766e;
+      --ok: #059669;
+      --ok-bg: #ecfdf5;
+      --bad: #dc2626;
+      --bad-bg: #fef2f2;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 84px;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 65%, #0f766e 100%);
+      color: #fff;
+      padding: 20px 16px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 16px rgba(30, 58, 138, 0.2);
+    }
+    .header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .brand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    .brand-sub {
+      font-size: 0.82rem;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+    .score-pill {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .progress-bar-wrap {
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.22);
+      height: 7px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: #6ee7b7;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .nav-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      z-index: 50;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.05);
+    }
+    .nav-inner {
+      width: 100%;
+      max-width: 860px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .nav-btn {
+      border: none;
+      background: none;
+      padding: 10px 4px 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-btn .ico { font-size: 1.2rem; line-height: 1; }
+    .nav-btn.active { color: var(--primary); }
+    .nav-btn.active::after {
+      content: "";
+      width: 24px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--primary);
+      margin-top: 2px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+    .card h3 {
+      margin: 12px 0 6px;
+      font-size: 0.95rem;
+    }
+    .tip-box {
+      background: var(--warn-bg);
+      border: 1px solid #fde68a;
+      color: var(--warn);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .lesson-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .mini-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.9rem;
+    }
+    .mini-box code {
+      background: #e0e7ff;
+      color: #1e3a8a;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .bad-eg { color: var(--bad); text-decoration: line-through; }
+    .ok-eg { color: var(--ok); font-weight: 700; }
+
+    /* Flashcards */
+    .flash-stage {
+      perspective: 1100px;
+      margin: 14px 0;
+    }
+    .flash-card {
+      width: 100%;
+      min-height: 215px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(.2,.7,.2,1);
+      cursor: pointer;
+    }
+    .flash-card.flipped { transform: rotateY(180deg); }
+    .flash-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .flash-front {
+      background: linear-gradient(160deg, #ffffff 0%, #eff6ff 100%);
+    }
+    .flash-back {
+      background: linear-gradient(160deg, #0f766e 0%, #1e3a8a 100%);
+      color: #fff;
+      transform: rotateY(180deg);
+    }
+    .flash-pos {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .flash-word {
+      font-size: 2rem;
+      font-weight: 800;
+      margin: 0;
+    }
+    .flash-ipa {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-top: 4px;
+    }
+    .flash-vi {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .flash-ex {
+      font-size: 0.94rem;
+      opacity: 0.95;
+      margin: 4px 0;
+    }
+    .flash-ex-vi {
+      font-size: 0.85rem;
+      opacity: 0.82;
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 10px;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-ok {
+      background: var(--ok);
+      color: #fff;
+      border-color: var(--ok);
+    }
+    .btn-soft {
+      background: var(--surface-soft);
+      color: var(--primary);
+      border-color: #c7d2fe;
+    }
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      min-height: 34px;
+    }
+    .word-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .word-chip {
+      font-size: 0.78rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      cursor: pointer;
+    }
+    .word-chip.done {
+      background: var(--ok-bg);
+      border-color: #6ee7b7;
+      color: var(--ok);
+      font-weight: 700;
+    }
+    .word-chip.current {
+      border-color: var(--primary);
+      background: #dbeafe;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    /* Exercises */
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .filter-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .q-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .q-card.correct { border-color: #34d399; background: #f8fffc; }
+    .q-card.wrong { border-color: #f87171; background: #fff9f9; }
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .q-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: #dbeafe;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .q-text {
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin: 4px 0 10px;
+    }
+    .opt-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+    }
+    @media (min-width: 560px) {
+      .opt-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .opt-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--text);
+      min-height: 44px;
+      font-weight: 600;
+    }
+    .opt-btn:hover { background: #eff6ff; border-color: #93c5fd; }
+    .opt-btn.selected-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: #065f46;
+    }
+    .opt-btn.selected-bad {
+      background: var(--bad-bg);
+      border-color: var(--bad);
+      color: #991b1b;
+    }
+    .opt-btn.reveal-ok {
+      background: var(--ok-bg);
+      border-color: #10b981;
+      color: #065f46;
+    }
+    .input-box, .trans-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: #fff;
+    }
+    .input-box:focus, .trans-input:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14);
+    }
+    .trans-wrap {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .trans-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .feedback {
+      margin-top: 9px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--ok-bg); color: #065f46; border: 1px solid #a7f3d0; }
+    .feedback.bad { background: var(--bad-bg); color: #991b1b; border: 1px solid #fecaca; }
+    .feedback.info { background: #eff6ff; color: #1e3a8a; border: 1px solid #bfdbfe; }
+    .vi-ref {
+      margin-top: 6px;
+      font-size: 0.84rem;
+      color: #334155;
+      background: #f1f5f9;
+      padding: 6px 10px;
+      border-radius: 8px;
+      display: none;
+    }
+    .vi-ref.show { display: block; }
+
+    /* IPA Grid */
+    .ipa-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    @media (min-width: 560px) {
+      .ipa-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .ipa-tile {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .ipa-tile:active { transform: scale(0.97); }
+    .ipa-sym {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .ipa-word {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .ipa-wipa {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .ipa-vi {
+      font-size: 0.71rem;
+      color: #475569;
+      margin-top: 3px;
+      line-height: 1.25;
+    }
+
+    /* Roadmap */
+    .week-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 0.89rem;
+    }
+    .week-item input {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--ok);
+    }
+    .week-item.checked {
+      background: var(--ok-bg);
+      border-color: #6ee7b7;
+      text-decoration: line-through;
+      color: #065f46;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand-row">
+        <div>
+          <h1 class="brand-title">Lấy Gốc Tiếng Anh 90 Ngày — Ngày 1</h1>
+          <div class="brand-sub">To Be · Hiện tại đơn · Từ loại · 25 Flashcard · 44 âm IPA · 81 bài tập</div>
+        </div>
+        <div class="score-pill" id="headerStats">0/81 câu · 0 đúng</div>
+      </div>
+      <div class="progress-bar-wrap" aria-label="Tiến độ làm bài">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: HỌC NGAY -->
+    <section id="tab-learn" class="tab-panel active">
+      <div class="tip-box">
+        💡 <b>Mẹo khi mở trên điện thoại:</b> Nếu mở link qua Zalo/Messenger bị mất giọng đọc hoặc mất bài đã lưu, hãy bấm dấu <b>⋮</b> → <b>Mở bằng trình duyệt (Chrome/Safari)</b>.
+      </div>
+
+      <div class="card">
+        <h2>1. Kiến thức cốt lõi Ngày 1 (Đọc nhanh 3 phút)</h2>
+        <div class="lesson-grid">
+          <div class="mini-box">
+            <b>Cấu trúc câu chuẩn:</b> <code>S + V (+ O / C / A)</code><br/>
+            Mỗi câu luôn phải có động từ! Trước tính từ phải đặt <b>to be</b>.<br/>
+            <span class="bad-eg">She very tall.</span> → <span class="ok-eg">She is very tall.</span>
+          </div>
+          <div class="mini-box">
+            <b>Động từ To Be (am / is / are):</b><br/>
+            • <b>I</b> → <code>am</code> &nbsp;|&nbsp; <b>He/She/It/Số ít</b> → <code>is</code><br/>
+            • <b>We/You/They/Số nhiều</b> → <code>are</code><br/>
+            Phủ định: thêm <code>not</code> ngay sau am/is/are.
+          </div>
+          <div class="mini-box">
+            <b>Hiện tại đơn (động từ thường):</b><br/>
+            • <b>I/We/You/They</b> + <code>V</code> (nguyên thể), phủ định <code>don't + V</code><br/>
+            • <b>He/She/It</b> + <code>V(s/es)</code>, phủ định <code>doesn't + V</code>
+          </div>
+          <div class="mini-box">
+            <b>Lỗi sai kinh điển cần tránh:</b><br/>
+            Không bao giờ ghép <code>am/is/are</code> trước động từ thường nguyên thể!<br/>
+            <span class="bad-eg">I am live in Hanoi.</span> → <span class="ok-eg">I live in Hanoi.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <h2 style="margin:0;">2. Flashcard lật 3D (25 từ nền tảng)</h2>
+          <span id="flashCount" style="font-size:0.84rem;color:var(--muted);font-weight:700;">1 / 25 · 0 đã thuộc</span>
+        </div>
+        <div style="font-size:0.82rem;color:var(--muted);margin-top:4px;">Chạm vào thẻ để lật xem nghĩa tiếng Việt & câu ví dụ.</div>
+
+        <div class="flash-stage">
+          <div class="flash-card" id="flashCard" onclick="flipCard()">
+            <div class="flash-face flash-front">
+              <span class="flash-pos" id="fcPos">n</span>
+              <div class="flash-word" id="fcWord">student</div>
+              <div class="flash-ipa" id="fcIpa">/ˈstjuː.dənt/</div>
+              <button class="btn btn-soft btn-sm" style="margin-top:12px;" onclick="event.stopPropagation(); speakCurrentWord();">🔊 Nghe phát âm</button>
+            </div>
+            <div class="flash-face flash-back">
+              <div class="flash-vi" id="fcVi">học sinh, sinh viên</div>
+              <div class="flash-ex" id="fcEx">She is a first-year university student.</div>
+              <div class="flash-ex-vi" id="fcExVi">Cô ấy là sinh viên năm nhất đại học.</div>
+              <button class="btn btn-sm" style="margin-top:12px;" onclick="event.stopPropagation(); speakCurrentExample();">🔊 Nghe cả câu</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" onclick="prevCard()">← Trước</button>
+          <button class="btn btn-ok" id="markKnownBtn" onclick="toggleKnownCard()">✓ Đã thuộc</button>
+          <button class="btn" onclick="shuffleCards()">⇄ Trộn</button>
+          <button class="btn btn-primary" onclick="nextCard()">Tiếp →</button>
+        </div>
+
+        <div class="word-chips" id="wordChips"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 81 BÀI TẬP -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="card" style="padding:12px 14px;">
+        <div class="toolbar" style="margin-bottom:8px;">
+          <strong style="color:var(--primary);font-size:0.98rem;">81 Bài tập thực hành (kèm ô tự dịch)</strong>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-soft btn-sm" onclick="copyReport()">📋 Copy kết quả gửi lại</button>
+            <button class="btn btn-sm" onclick="resetProgress()">↺ Làm lại</button>
+          </div>
+        </div>
+        <div class="filter-row" id="partFilters">
+          <button class="filter-pill active" data-part="ALL" onclick="setFilter('ALL')">Tất cả (81)</button>
+          <button class="filter-pill" data-part="P1" onclick="setFilter('P1')">P1: To Be (15)</button>
+          <button class="filter-pill" data-part="P2" onclick="setFilter('P2')">P2: Hiện tại đơn (15)</button>
+          <button class="filter-pill" data-part="P3" onclick="setFilter('P3')">P3: Sửa lỗi (15)</button>
+          <button class="filter-pill" data-part="P4" onclick="setFilter('P4')">P4: Điền từ (15)</button>
+          <button class="filter-pill" data-part="P5" onclick="setFilter('P5')">P5: Từ loại & Trật tự (13)</button>
+          <button class="filter-pill" data-part="P6" onclick="setFilter('P6')">P6: Dịch Việt-Anh (8)</button>
+        </div>
+        <div style="font-size:0.8rem;color:var(--muted);">
+          Mọi câu trả lời và ô <b>Tự dịch tiếng Việt</b> đều tự động lưu trên máy người học.
+        </div>
+      </div>
+
+      <div id="quizContainer"></div>
+    </section>
+
+    <!-- TAB 3: BẢNG IPA -->
+    <section id="tab-ipa" class="tab-panel">
+      <div class="card">
+        <h2>Bảng phiên âm quốc tế IPA (44 âm)</h2>
+        <div style="font-size:0.85rem;color:var(--muted);">Chạm vào từng ô để nghe từ ví dụ mẫu và đọc nhại lại 3 lần.</div>
+      </div>
+      <div id="ipaContainer"></div>
+    </section>
+
+    <!-- TAB 4: LỘ TRÌNH 90 NGÀY -->
+    <section id="tab-roadmap" class="tab-panel">
+      <div class="card">
+        <h2>Lộ trình Lấy Gốc Tiếng Anh 90 Ngày (45–60 phút/ngày)</h2>
+        <div style="font-size:0.86rem;color:var(--muted);">
+          Gợi ý chia giờ mỗi ngày: <b>15 phút</b> từ vựng + phát âm IPA · <b>20 phút</b> nghe hiểu / nhại lại · <b>20 phút</b> làm bài tập & tự viết 5 câu đơn.
+        </div>
+      </div>
+      <div id="roadmapContainer"></div>
+    </section>
+  </main>
+
+  <nav class="nav-bar" aria-label="Điều hướng chính">
+    <div class="nav-inner">
+      <button class="nav-btn active" data-tab="learn" onclick="switchTab('learn')">
+        <span class="ico">📚</span><span>Học ngay</span>
+      </button>
+      <button class="nav-btn" data-tab="quiz" onclick="switchTab('quiz')">
+        <span class="ico">✍️</span><span>Bài tập</span>
+      </button>
+      <button class="nav-btn" data-tab="ipa" onclick="switchTab('ipa')">
+        <span class="ico">🎧</span><span>Bảng IPA</span>
+      </button>
+      <button class="nav-btn" data-tab="roadmap" onclick="switchTab('roadmap')">
+        <span class="ico">🗺️</span><span>Lộ trình</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const FLASHCARDS = [{"word": "student", "ipa": "/ˈstjuː.dənt/", "pos": "n", "vi": "học sinh, sinh viên", "ex": "She is a first-year university student.", "ex_vi": "Cô ấy là sinh viên năm nhất đại học."}, {"word": "teacher", "ipa": "/ˈtiː.tʃər/", "pos": "n", "vi": "giáo viên", "ex": "Our English teacher is very patient.", "ex_vi": "Giáo viên tiếng Anh của chúng tôi rất kiên nhẫn."}, {"word": "family", "ipa": "/ˈfæm.əl.i/", "pos": "n", "vi": "gia đình", "ex": "I live with my family in Hanoi.", "ex_vi": "Tôi sống cùng gia đình ở Hà Nội."}, {"word": "friend", "ipa": "/frend/", "pos": "n", "vi": "bạn bè", "ex": "Minh is my best friend at school.", "ex_vi": "Minh là người bạn thân nhất của tôi ở trường."}, {"word": "morning", "ipa": "/ˈmɔː.nɪŋ/", "pos": "n", "vi": "buổi sáng", "ex": "I drink water every morning.", "ex_vi": "Tôi uống nước mỗi buổi sáng."}, {"word": "evening", "ipa": "/ˈiːv.nɪŋ/", "pos": "n", "vi": "buổi tối", "ex": "They study English in the evening.", "ex_vi": "Họ học tiếng Anh vào buổi tối."}, {"word": "live", "ipa": "/lɪv/", "pos": "v", "vi": "sống, sinh sống", "ex": "We live near the city center.", "ex_vi": "Chúng tôi sống gần trung tâm thành phố."}, {"word": "study", "ipa": "/ˈstʌd.i/", "pos": "v", "vi": "học, nghiên cứu", "ex": "He studies math every afternoon.", "ex_vi": "Cậu ấy học toán mỗi buổi chiều."}, {"word": "work", "ipa": "/wɜːk/", "pos": "v/n", "vi": "làm việc / công việc", "ex": "My father works in a small office.", "ex_vi": "Bố tôi làm việc ở một văn phòng nhỏ."}, {"word": "listen", "ipa": "/ˈlɪs.ən/", "pos": "v", "vi": "lắng nghe", "ex": "I listen to a podcast on the bus.", "ex_vi": "Tôi nghe podcast khi đi xe buýt."}, {"word": "speak", "ipa": "/spiːk/", "pos": "v", "vi": "nói (ngôn ngữ)", "ex": "Do you speak English clearly?", "ex_vi": "Bạn có nói tiếng Anh rõ ràng không?"}, {"word": "write", "ipa": "/raɪt/", "pos": "v", "vi": "viết", "ex": "Please write five short sentences.", "ex_vi": "Hãy viết năm câu ngắn nhé."}, {"word": "read", "ipa": "/riːd/", "pos": "v", "vi": "đọc", "ex": "Lan reads a book before bed.", "ex_vi": "Lan đọc sách trước khi đi ngủ."}, {"word": "exercise", "ipa": "/ˈek.sə.saɪz/", "pos": "v/n", "vi": "tập thể dục / bài tập", "ex": "Regular exercise keeps you healthy.", "ex_vi": "Tập thể dục đều đặn giúp bạn khỏe mạnh."}, {"word": "happy", "ipa": "/ˈhæp.i/", "pos": "adj", "vi": "vui vẻ, hạnh phúc", "ex": "The children are happy today.", "ex_vi": "Lũ trẻ hôm nay rất vui."}, {"word": "tired", "ipa": "/taɪəd/", "pos": "adj", "vi": "mệt mỏi", "ex": "I am tired after a long day.", "ex_vi": "Tôi thấy mệt sau một ngày dài."}, {"word": "busy", "ipa": "/ˈbɪz.i/", "pos": "adj", "vi": "bận rộn", "ex": "Are you busy on Monday morning?", "ex_vi": "Bạn có bận vào sáng thứ Hai không?"}, {"word": "ready", "ipa": "/ˈred.i/", "pos": "adj", "vi": "sẵn sàng", "ex": "We are ready for the first lesson.", "ex_vi": "Chúng tôi đã sẵn sàng cho bài học đầu tiên."}, {"word": "early", "ipa": "/ˈɜː.li/", "pos": "adj/adv", "vi": "sớm", "ex": "She wakes up early every day.", "ex_vi": "Cô ấy thức dậy sớm mỗi ngày."}, {"word": "usually", "ipa": "/ˈjuː.ʒu.ə.li/", "pos": "adv", "vi": "thường xuyên", "ex": "I usually walk to school.", "ex_vi": "Tôi thường đi bộ đến trường."}, {"word": "always", "ipa": "/ˈɔːl.weɪz/", "pos": "adv", "vi": "luôn luôn", "ex": "He is always on time for class.", "ex_vi": "Cậu ấy luôn đến lớp đúng giờ."}, {"word": "never", "ipa": "/ˈnev.ər/", "pos": "adv", "vi": "không bao giờ", "ex": "They never skip breakfast.", "ex_vi": "Họ không bao giờ bỏ bữa sáng."}, {"word": "hobby", "ipa": "/ˈhɒb.i/", "pos": "n", "vi": "sở thích", "ex": "My hobby is playing badminton.", "ex_vi": "Sở thích của tôi là chơi cầu lông."}, {"word": "because", "ipa": "/bɪˈkɒz/", "pos": "conj", "vi": "bởi vì", "ex": "I practice daily because I want to improve.", "ex_vi": "Tôi luyện mỗi ngày vì muốn tiến bộ."}, {"word": "on time", "ipa": "/ɒn taɪm/", "pos": "phr", "vi": "đúng giờ (theo lịch)", "ex": "The train always arrives on time.", "ex_vi": "Chuyến tàu luôn đến đúng giờ theo lịch."}];
+    const IPA_GROUPS = [{"title": "Nguyên âm đơn (12 âm)", "type": "monophthong", "items": [{"sym": "iː", "word": "see", "w_ipa": "/siː/", "vi": "i kéo dài, cười nhẹ"}, {"sym": "ɪ", "word": "sit", "w_ipa": "/sɪt/", "vi": "i ngắn, thả lỏng môi"}, {"sym": "ʊ", "word": "book", "w_ipa": "/bʊk/", "vi": "u ngắn, hơi giống ư"}, {"sym": "uː", "word": "food", "w_ipa": "/fuːd/", "vi": "u kéo dài, tròn môi"}, {"sym": "e", "word": "bed", "w_ipa": "/bed/", "vi": "e ngắn, mở miệng vừa"}, {"sym": "ə", "word": "about", "w_ipa": "/əˈbaʊt/", "vi": "ơ ngắn, thả lỏng (schwa)"}, {"sym": "ɜː", "word": "bird", "w_ipa": "/bɜːd/", "vi": "ơ kéo dài, hơi cong lưỡi"}, {"sym": "ɔː", "word": "door", "w_ipa": "/dɔːr/", "vi": "o kéo dài, tròn môi"}, {"sym": "æ", "word": "cat", "w_ipa": "/kæt/", "vi": "a bẹt, mở rộng miệng"}, {"sym": "ʌ", "word": "cup", "w_ipa": "/kʌp/", "vi": "ă ngắn, bật dứt khoát"}, {"sym": "ɑː", "word": "car", "w_ipa": "/kɑːr/", "vi": "a sâu, mở hàm rộng"}, {"sym": "ɒ", "word": "hot", "w_ipa": "/hɒt/", "vi": "o ngắn, bật gọn"}]}, {"title": "Nguyên âm đôi (8 âm)", "type": "diphthong", "items": [{"sym": "ɪə", "word": "here", "w_ipa": "/hɪər/", "vi": "lướt từ i ngắn sang ơ"}, {"sym": "eɪ", "word": "day", "w_ipa": "/deɪ/", "vi": "lướt từ e sang i"}, {"sym": "ʊə", "word": "tour", "w_ipa": "/tʊər/", "vi": "lướt từ u ngắn sang ơ"}, {"sym": "ɔɪ", "word": "boy", "w_ipa": "/bɔɪ/", "vi": "lướt từ o sang i"}, {"sym": "əʊ", "word": "go", "w_ipa": "/ɡəʊ/", "vi": "lướt từ ơ sang u"}, {"sym": "eə", "word": "hair", "w_ipa": "/heər/", "vi": "lướt từ e sang ơ"}, {"sym": "aɪ", "word": "my", "w_ipa": "/maɪ/", "vi": "lướt từ a sang i"}, {"sym": "aʊ", "word": "now", "w_ipa": "/naʊ/", "vi": "lướt từ a sang u"}]}, {"title": "Phụ âm (24 âm)", "type": "consonant", "items": [{"sym": "p", "word": "pen", "w_ipa": "/pen/", "vi": "vô thanh — mím môi bật hơi"}, {"sym": "b", "word": "bag", "w_ipa": "/bæɡ/", "vi": "hữu thanh — rung cổ họng"}, {"sym": "t", "word": "ten", "w_ipa": "/ten/", "vi": "vô thanh — bật đầu lưỡi"}, {"sym": "d", "word": "dog", "w_ipa": "/dɒɡ/", "vi": "hữu thanh — rung khi bật d"}, {"sym": "tʃ", "word": "chair", "w_ipa": "/tʃeər/", "vi": "vô thanh — bật chờ mạnh"}, {"sym": "dʒ", "word": "job", "w_ipa": "/dʒɒb/", "vi": "hữu thanh — bật giơ rung"}, {"sym": "k", "word": "key", "w_ipa": "/kiː/", "vi": "vô thanh — bật cuống lưỡi"}, {"sym": "ɡ", "word": "go", "w_ipa": "/ɡəʊ/", "vi": "hữu thanh — bật gờ rung"}, {"sym": "f", "word": "fish", "w_ipa": "/fɪʃ/", "vi": "vô thanh — răng trên chạm môi dưới"}, {"sym": "v", "word": "very", "w_ipa": "/ˈver.i/", "vi": "hữu thanh — răng chạm môi, rung"}, {"sym": "θ", "word": "think", "w_ipa": "/θɪŋk/", "vi": "vô thanh — kẹp đầu lưỡi thổi nhẹ"}, {"sym": "ð", "word": "this", "w_ipa": "/ðɪs/", "vi": "hữu thanh — kẹp lưỡi rung nhẹ"}, {"sym": "s", "word": "sun", "w_ipa": "/sʌn/", "vi": "vô thanh — xì nhẹ khe răng"}, {"sym": "z", "word": "zoo", "w_ipa": "/zuː/", "vi": "hữu thanh — xì kèm rung"}, {"sym": "ʃ", "word": "she", "w_ipa": "/ʃiː/", "vi": "vô thanh — chu môi thổi sờ nặng"}, {"sym": "ʒ", "word": "vision", "w_ipa": "/ˈvɪʒ.ən/", "vi": "hữu thanh — chu môi rung"}, {"sym": "m", "word": "man", "w_ipa": "/mæn/", "vi": "hữu thanh — ngậm môi ngân mũi"}, {"sym": "n", "word": "no", "w_ipa": "/nəʊ/", "vi": "hữu thanh — lưỡi chạm lợi, mũi"}, {"sym": "ŋ", "word": "sing", "w_ipa": "/sɪŋ/", "vi": "hữu thanh — âm ng cuối từ"}, {"sym": "h", "word": "hat", "w_ipa": "/hæt/", "vi": "vô thanh — hà hơi nhẹ"}, {"sym": "l", "word": "love", "w_ipa": "/lʌv/", "vi": "hữu thanh — đầu lưỡi chạm lợi"}, {"sym": "r", "word": "red", "w_ipa": "/red/", "vi": "hữu thanh — cuộn nhẹ lưỡi, không rung"}, {"sym": "w", "word": "we", "w_ipa": "/wiː/", "vi": "hữu thanh — tròn môi mở nhanh"}, {"sym": "j", "word": "yes", "w_ipa": "/jes/", "vi": "hữu thanh — lướt nhanh âm y"}]}];
+    const EXERCISES = [{"id": 1, "part": "P1", "type": "mcq", "q": "I ___ a first-year student.", "options": ["am", "is", "are", "be"], "ans": "am", "vi": "Tôi là sinh viên năm nhất.", "exp": "Chủ ngữ 'I' đi với 'am'."}, {"id": 2, "part": "P1", "type": "mcq", "q": "She ___ very friendly and helpful.", "options": ["am", "is", "are", "do"], "ans": "is", "vi": "Cô ấy rất thân thiện và hay giúp đỡ.", "exp": "Chủ ngữ ngôi 3 số ít 'She' đi với 'is'."}, {"id": 3, "part": "P1", "type": "mcq", "q": "They ___ at the library right now.", "options": ["am", "is", "are", "does"], "ans": "are", "vi": "Hiện tại họ đang ở thư viện.", "exp": "Chủ ngữ số nhiều 'They' đi với 'are'."}, {"id": 4, "part": "P1", "type": "mcq", "q": "My house ___ near the park.", "options": ["am", "is", "are", "be"], "ans": "is", "vi": "Nhà của tôi ở gần công viên.", "exp": "'My house' là danh từ số ít nên dùng 'is'."}, {"id": 5, "part": "P1", "type": "mcq", "q": "We ___ ready for the English test.", "options": ["am", "is", "are", "was"], "ans": "are", "vi": "Chúng tôi đã sẵn sàng cho bài kiểm tra tiếng Anh.", "exp": "Chủ ngữ 'We' đi với 'are'."}, {"id": 6, "part": "P1", "type": "mcq", "q": "Lan and Nam ___ best friends.", "options": ["am", "is", "are", "being"], "ans": "are", "vi": "Lan và Nam là bạn thân.", "exp": "Hai người nối bằng 'and' tạo thành chủ ngữ số nhiều → dùng 'are'."}, {"id": 7, "part": "P1", "type": "mcq", "q": "It ___ cold in Hanoi in December.", "options": ["am", "is", "are", "do"], "ans": "is", "vi": "Ở Hà Nội trời lạnh vào tháng 12.", "exp": "Chủ ngữ giả 'It' dùng với 'is'."}, {"id": 8, "part": "P1", "type": "mcq", "q": "___ you tired after your workout?", "options": ["Am", "Is", "Are", "Do"], "ans": "Are", "vi": "Bạn có mệt sau buổi tập không?", "exp": "Câu hỏi với tính từ 'tired' và chủ ngữ 'you' → đảo 'Are' lên đầu câu."}, {"id": 9, "part": "P1", "type": "mcq", "q": "He ___ not busy this morning.", "options": ["am", "is", "are", "does"], "ans": "is", "vi": "Sáng nay anh ấy không bận.", "exp": "Phủ định của 'is' là 'is not' (isn't)."}, {"id": 10, "part": "P1", "type": "mcq", "q": "My parents ___ doctors at a local hospital.", "options": ["am", "is", "are", "is not"], "ans": "are", "vi": "Bố mẹ tôi là bác sĩ tại một bệnh viện địa phương.", "exp": "'My parents' là số nhiều nên dùng 'are'."}, {"id": 11, "part": "P1", "type": "mcq", "q": "Where ___ your new notebook?", "options": ["am", "is", "are", "do"], "ans": "is", "vi": "Quyển sổ mới của bạn ở đâu?", "exp": "'your new notebook' là số ít nên dùng 'is'."}, {"id": 12, "part": "P1", "type": "mcq", "q": "I ___ not afraid of making mistakes.", "options": ["am", "is", "are", "do"], "ans": "am", "vi": "Tôi không sợ mắc lỗi.", "exp": "Phủ định với 'I' đi với 'to be' là 'am not'."}, {"id": 13, "part": "P1", "type": "mcq", "q": "This book ___ very easy to understand.", "options": ["am", "is", "are", "were"], "ans": "is", "vi": "Cuốn sách này rất dễ hiểu.", "exp": "'This book' là danh từ số ít → dùng 'is'."}, {"id": 14, "part": "P1", "type": "mcq", "q": "Those apples ___ fresh and sweet.", "options": ["am", "is", "are", "be"], "ans": "are", "vi": "Những quả táo kia tươi và ngọt.", "exp": "'Those apples' là số nhiều → dùng 'are'."}, {"id": 15, "part": "P1", "type": "mcq", "q": "___ your brother an engineer?", "options": ["Am", "Is", "Are", "Does"], "ans": "Is", "vi": "Anh trai bạn có phải là kỹ sư không?", "exp": "Câu hỏi danh từ nghề nghiệp với 'your brother' (số ít) → đảo 'Is'."}, {"id": 16, "part": "P2", "type": "mcq", "q": "She ___ to school by bus every morning.", "options": ["go", "goes", "going", "is go"], "ans": "goes", "vi": "Cô ấy đi học bằng xe buýt mỗi sáng.", "exp": "Ngôi 3 số ít 'She' ở hiện tại đơn: 'go' thêm 'es' → 'goes'."}, {"id": 17, "part": "P2", "type": "mcq", "q": "I ___ in Da Nang with my parents.", "options": ["live", "lives", "am live", "living"], "ans": "live", "vi": "Tôi sống ở Đà Nẵng cùng bố mẹ.", "exp": "Với 'I', động từ thường giữ nguyên 'live'; tuyệt đối không thêm 'am'."}, {"id": 18, "part": "P2", "type": "mcq", "q": "He ___ coffee after dinner.", "options": ["don't drink", "doesn't drink", "isn't drink", "doesn't drinks"], "ans": "doesn't drink", "vi": "Anh ấy không uống cà phê sau bữa tối.", "exp": "Phủ định ngôi 3 số ít dùng 'doesn't + V nguyên thể'."}, {"id": 19, "part": "P2", "type": "mcq", "q": "___ they play football on Sundays?", "options": ["Do", "Does", "Are", "Is"], "ans": "Do", "vi": "Họ có chơi bóng đá vào các ngày Chủ nhật không?", "exp": "Câu hỏi với động từ thường 'play' và chủ ngữ 'they' → mượn trợ động từ 'Do'."}, {"id": 20, "part": "P2", "type": "mcq", "q": "My sister ___ English for 30 minutes a day.", "options": ["study", "studys", "studies", "is study"], "ans": "studies", "vi": "Em gái tôi học tiếng Anh 30 phút mỗi ngày.", "exp": "Động từ kết thúc bằng phụ âm + 'y' → đổi 'y' thành 'ies'."}, {"id": 21, "part": "P2", "type": "mcq", "q": "We ___ watch TV late at night.", "options": ["don't", "doesn't", "aren't", "not"], "ans": "don't", "vi": "Chúng tôi không xem TV khuya.", "exp": "Chủ ngữ 'We' dùng trợ động từ phủ định 'don't'."}, {"id": 22, "part": "P2", "type": "mcq", "q": "What time ___ the class start?", "options": ["do", "does", "is", "are"], "ans": "does", "vi": "Lớp học bắt đầu lúc mấy giờ?", "exp": "'the class' số ít đi với động từ thường 'start' → dùng 'does'."}, {"id": 23, "part": "P2", "type": "mcq", "q": "Tom ___ two sisters and one brother.", "options": ["have", "has", "haves", "is have"], "ans": "has", "vi": "Tom có hai chị em gái và một anh em trai.", "exp": "Ngôi 3 số ít của 'have' là 'has'."}, {"id": 24, "part": "P2", "type": "mcq", "q": "They always ___ their room on Saturday.", "options": ["clean", "cleans", "are clean", "cleaned"], "ans": "clean", "vi": "Họ luôn dọn phòng vào thứ Bảy.", "exp": "Chủ ngữ số nhiều 'They' → động từ nguyên thể 'clean'."}, {"id": 25, "part": "P2", "type": "mcq", "q": "___ your father work on weekends?", "options": ["Do", "Does", "Is", "Are"], "ans": "Does", "vi": "Bố bạn có làm việc vào cuối tuần không?", "exp": "'your father' số ít + động từ thường 'work' → 'Does'."}, {"id": 26, "part": "P2", "type": "mcq", "q": "Water ___ at 100 degrees Celsius.", "options": ["boil", "boils", "boiling", "is boil"], "ans": "boils", "vi": "Nước sôi ở 100 độ C.", "exp": "Sự thật hiển nhiên dùng hiện tại đơn; 'Water' không đếm được → 'boils'."}, {"id": 27, "part": "P2", "type": "mcq", "q": "Minh ___ his teeth twice every day.", "options": ["brush", "brushs", "brushes", "is brush"], "ans": "brushes", "vi": "Minh đánh răng hai lần mỗi ngày.", "exp": "Động từ kết thúc bằng '-sh' thêm 'es' → 'brushes'."}, {"id": 28, "part": "P2", "type": "mcq", "q": "She never ___ late for morning meetings.", "options": ["arrive", "arrives", "is arrive", "arriving"], "ans": "arrives", "vi": "Cô ấy không bao giờ đến muộn các cuộc họp sáng.", "exp": "Trạng từ tần suất 'never' đứng trước động từ thường; 'She' → 'arrives'."}, {"id": 29, "part": "P2", "type": "mcq", "q": "Where ___ you buy your vegetables?", "options": ["do", "does", "are", "is"], "ans": "do", "vi": "Bạn mua rau ở đâu?", "exp": "Câu hỏi với động từ thường 'buy' và chủ ngữ 'you' → 'do'."}, {"id": 30, "part": "P2", "type": "mcq", "q": "The shop ___ at 8:00 a.m. and closes at 9:00 p.m.", "options": ["open", "opens", "is open", "opening"], "ans": "opens", "vi": "Cửa hàng mở cửa lúc 8 giờ sáng và đóng cửa lúc 9 giờ tối.", "exp": "Song song với 'closes', chủ ngữ số ít 'The shop' → 'opens'."}, {"id": 31, "part": "P3", "type": "mcq", "q": "Chọn câu viết ĐÚNG ngữ pháp:", "options": ["I am live in Hanoi.", "I live in Hanoi.", "I lives in Hanoi.", "I living in Hanoi."], "ans": "I live in Hanoi.", "vi": "Tôi sống ở Hà Nội.", "exp": "Không đặt 'am' trước động từ thường nguyên thể 'live'."}, {"id": 32, "part": "P3", "type": "mcq", "q": "Chọn câu viết ĐÚNG ngữ pháp:", "options": ["She very tall.", "She are very tall.", "She is very tall.", "She do very tall."], "ans": "She is very tall.", "vi": "Cô ấy rất cao.", "exp": "Câu tiếng Anh không được thiếu động từ — trước tính từ 'tall' phải có 'is'."}, {"id": 33, "part": "P3", "type": "mcq", "q": "Chọn câu viết ĐÚNG ngữ pháp:", "options": ["He doesn't likes spicy food.", "He don't like spicy food.", "He doesn't like spicy food.", "He isn't like spicy food."], "ans": "He doesn't like spicy food.", "vi": "Anh ấy không thích đồ ăn cay.", "exp": "Sau 'doesn't', động từ chính luôn ở dạng nguyên thể ('like')."}, {"id": 34, "part": "P3", "type": "mcq", "q": "Chọn câu viết ĐÚNG ngữ pháp:", "options": ["I have a car red.", "I have a red car.", "I am have a red car.", "I has a red car."], "ans": "I have a red car.", "vi": "Tôi có một chiếc xe hơi màu đỏ.", "exp": "Tính từ ('red') phải đứng trước danh từ ('car')."}, {"id": 35, "part": "P3", "type": "mcq", "q": "Chọn câu viết ĐÚNG ngữ pháp:", "options": ["This year, I am 19 years old.", "This years, I am 19 years old.", "This year, I 19 years old.", "This year, I have 19 years old."], "ans": "This year, I am 19 years old.", "vi": "Năm nay tôi 19 tuổi.", "exp": "'This' đi với danh từ số ít 'year'; nói tuổi dùng 'be', không dùng 'have'."}, {"id": 36, "part": "P3", "type": "mcq", "q": "Chọn câu viết ĐÚNG ngữ pháp:", "options": ["I am first-year student.", "I am a first-year student.", "I is a first-year student.", "I a first-year student."], "ans": "I am a first-year student.", "vi": "Tôi là sinh viên năm nhất.", "exp": "Danh từ đếm được số ít 'student' cần mạo từ 'a' phía trước."}, {"id": 37, "part": "P3", "type": "mcq", "q": "Chọn câu viết ĐÚNG ngữ pháp:", "options": ["Do she like reading?", "Is she like reading?", "Does she like reading?", "Does she likes reading?"], "ans": "Does she like reading?", "vi": "Cô ấy có thích đọc sách không?", "exp": "Câu hỏi ngôi 3 số ít với động từ thường dùng 'Does + S + V nguyên thể?'."}, {"id": 38, "part": "P3", "type": "mcq", "q": "Chọn câu viết ĐÚNG ngữ pháp:", "options": ["We study always at home.", "We always study at home.", "We always studies at home.", "We are always study at home."], "ans": "We always study at home.", "vi": "Chúng tôi luôn học ở nhà.", "exp": "Trạng từ tần suất 'always' đứng trước động từ thường 'study'."}, {"id": 39, "part": "P3", "type": "mcq", "q": "Chọn câu viết ĐÚNG ngữ pháp:", "options": ["He is always on time for class.", "He always is on time for class.", "He is on time always class.", "He always on time for class."], "ans": "He is always on time for class.", "vi": "Cậu ấy luôn đến lớp đúng giờ.", "exp": "Trạng từ tần suất 'always' đứng SAU động từ 'to be' ('is')."}, {"id": 40, "part": "P3", "type": "mcq", "q": "Chọn câu mang nghĩa 'đúng giờ theo lịch trình':", "options": ["The bus arrived in time.", "The bus arrived on time.", "The bus arrived at time.", "The bus arrived to time."], "ans": "The bus arrived on time.", "vi": "Xe buýt đã đến đúng giờ theo lịch.", "exp": "'on time' = đúng giờ theo lịch; 'in time' = kịp lúc trước khi lỡ việc."}, {"id": 41, "part": "P3", "type": "mcq", "q": "Chọn câu viết ĐÚNG ngữ pháp:", "options": ["I study at VNU university.", "I study here VNU university.", "I am study at VNU.", "I studies at VNU."], "ans": "I study at VNU university.", "vi": "Tôi học tại Đại học Quốc gia (VNU).", "exp": "Dùng giới từ 'at' trước tên trường học, không dùng 'here'."}, {"id": 42, "part": "P3", "type": "mcq", "q": "Chọn câu viết ĐÚNG ngữ pháp:", "options": ["My hobbies is music and swimming.", "My hobby is listening to music.", "My hobby are listening to music.", "My hobby listening to music."], "ans": "My hobby is listening to music.", "vi": "Sở thích của tôi là nghe nhạc.", "exp": "'My hobby' (số ít) đi với 'is + V-ing'."}, {"id": 43, "part": "P3", "type": "mcq", "q": "Chọn câu viết ĐÚNG ngữ pháp:", "options": ["There is three books on the desk.", "There are three books on the desk.", "There be three books on the desk.", "Have three books on the desk."], "ans": "There are three books on the desk.", "vi": "Có ba cuốn sách trên bàn.", "exp": "Danh từ số nhiều 'three books' đi với 'There are'."}, {"id": 44, "part": "P3", "type": "mcq", "q": "Chọn câu viết ĐÚNG ngữ pháp:", "options": ["She speaks English very good.", "She speaks English very well.", "She speak English very well.", "She is speak English very well."], "ans": "She speaks English very well.", "vi": "Cô ấy nói tiếng Anh rất tốt.", "exp": "Cần trạng từ 'well' để bổ nghĩa cho động từ 'speaks', không dùng tính từ 'good'."}, {"id": 45, "part": "P3", "type": "mcq", "q": "Chọn câu viết ĐÚNG ngữ pháp:", "options": ["They don't are students.", "They aren't students.", "They isn't students.", "They not are students."], "ans": "They aren't students.", "vi": "Họ không phải là học sinh.", "exp": "Phủ định của động từ 'to be' là thêm 'not' trực tiếp: 'are not / aren't'."}, {"id": 46, "part": "P4", "type": "fill", "q": "I ___ (be) excited to start learning English today.", "ans": ["am"], "hint": "am / is / are", "vi": "Tôi rất hào hứng bắt đầu học tiếng Anh hôm nay.", "exp": "Chủ ngữ 'I' → 'am'."}, {"id": 47, "part": "P4", "type": "fill", "q": "My mother ___ (cook) dinner every evening.", "ans": ["cooks"], "hint": "Chia động từ 'cook'", "vi": "Mẹ tôi nấu bữa tối mỗi buổi tối.", "exp": "'My mother' là ngôi 3 số ít → thêm 's': 'cooks'."}, {"id": 48, "part": "P4", "type": "fill", "q": "They ___ (not / live) in Ho Chi Minh City.", "ans": ["don't live", "do not live"], "hint": "don't / doesn't + V", "vi": "Họ không sống ở Thành phố Hồ Chí Minh.", "exp": "Chủ ngữ 'They' phủ định với 'don't live'."}, {"id": 49, "part": "P4", "type": "fill", "q": "___ (Do/Does) your friend speak Japanese?", "ans": ["does"], "hint": "Do hoặc Does", "vi": "Bạn của bạn có nói tiếng Nhật không?", "exp": "'your friend' số ít → 'Does'."}, {"id": 50, "part": "P4", "type": "fill", "q": "She ___ (have) a quiet room for studying.", "ans": ["has"], "hint": "have / has", "vi": "Cô ấy có một căn phòng yên tĩnh để học.", "exp": "Ngôi 3 số ít của 'have' là 'has'."}, {"id": 51, "part": "P4", "type": "fill", "q": "We ___ (be) from Vietnam.", "ans": ["are"], "hint": "am / is / are", "vi": "Chúng tôi đến từ Việt Nam.", "exp": "Chủ ngữ 'We' → 'are'."}, {"id": 52, "part": "P4", "type": "fill", "q": "He ___ (not / be) at home right now.", "ans": ["isn't", "is not"], "hint": "Dạng phủ định của to be", "vi": "Hiện tại anh ấy không có ở nhà.", "exp": "'He' đi với 'is not' / 'isn't'."}, {"id": 53, "part": "P4", "type": "fill", "q": "My dog always ___ (watch) the door when I leave.", "ans": ["watches"], "hint": "Chia động từ 'watch'", "vi": "Con chó của tôi luôn nhìn ra cửa khi tôi rời đi.", "exp": "Động từ kết thúc bằng '-ch' thêm 'es' → 'watches'."}, {"id": 54, "part": "P4", "type": "fill", "q": "___ (be) these your keys?", "ans": ["are"], "hint": "am / is / are", "vi": "Những cái này có phải chìa khóa của bạn không?", "exp": "'these ... keys' là số nhiều → 'Are'."}, {"id": 55, "part": "P4", "type": "fill", "q": "Nam ___ (not / drink) milk in the morning.", "ans": ["doesn't drink", "does not drink"], "hint": "don't / doesn't + V", "vi": "Nam không uống sữa vào buổi sáng.", "exp": "Ngôi 3 số ít phủ định dùng 'doesn't drink'."}, {"id": 56, "part": "P4", "type": "fill", "q": "You ___ (study) very hard before exams.", "ans": ["study"], "hint": "Chia động từ 'study'", "vi": "Bạn học rất chăm trước các kỳ thi.", "exp": "Chủ ngữ 'You' → động từ giữ nguyên 'study'."}, {"id": 57, "part": "P4", "type": "fill", "q": "What ___ (do) your parents do for work?", "ans": ["do"], "hint": "do / does", "vi": "Bố mẹ bạn làm nghề gì?", "exp": "'your parents' là số nhiều → 'do'."}, {"id": 58, "part": "P4", "type": "fill", "q": "The baby ___ (cry) when he is hungry.", "ans": ["cries"], "hint": "Chia động từ 'cry'", "vi": "Em bé khóc khi đói.", "exp": "Phụ âm + 'y' → đổi thành 'ies': 'cries'."}, {"id": 59, "part": "P4", "type": "fill", "q": "I ___ (be) 1.70 meters tall.", "ans": ["am"], "hint": "am / is / are", "vi": "Tôi cao 1m70.", "exp": "Nói chiều cao dùng 'S + am/is/are + số đo + tall'."}, {"id": 60, "part": "P4", "type": "fill", "q": "There ___ (be) a small coffee shop next to my house.", "ans": ["is"], "hint": "is / are", "vi": "Có một quán cà phê nhỏ ngay cạnh nhà tôi.", "exp": "'a small coffee shop' số ít → 'is'."}, {"id": 61, "part": "P5", "type": "mcq", "q": "Trong câu 'The happy boy runs quickly.', từ 'happy' là từ loại gì?", "options": ["Danh từ (Noun)", "Động từ (Verb)", "Tính từ (Adjective)", "Trạng từ (Adverb)"], "ans": "Tính từ (Adjective)", "vi": "Cậu bé vui vẻ chạy rất nhanh.", "exp": "'happy' đứng trước danh từ 'boy' để mô tả tính chất → Tính từ."}, {"id": 62, "part": "P5", "type": "mcq", "q": "Trong câu 'The happy boy runs quickly.', từ 'quickly' là từ loại gì?", "options": ["Danh từ (Noun)", "Tính từ (Adjective)", "Trạng từ (Adverb)", "Giới từ (Preposition)"], "ans": "Trạng từ (Adverb)", "vi": "Cậu bé vui vẻ chạy rất nhanh.", "exp": "'quickly' bổ nghĩa cho động từ 'runs' → Trạng từ."}, {"id": 63, "part": "P5", "type": "mcq", "q": "Trong câu 'She lives in a big city.', từ 'in' là từ loại gì?", "options": ["Giới từ (Preposition)", "Liên từ (Conjunction)", "Đại từ (Pronoun)", "Mạo từ (Article)"], "ans": "Giới từ (Preposition)", "vi": "Cô ấy sống trong một thành phố lớn.", "exp": "'in' chỉ nơi chốn trước cụm danh từ → Giới từ."}, {"id": 64, "part": "P5", "type": "mcq", "q": "Trong câu 'I study hard because I want a good job.', từ 'because' là:", "options": ["Động từ", "Liên từ (Conjunction)", "Đại từ", "Trạng từ"], "ans": "Liên từ (Conjunction)", "vi": "Tôi học chăm vì tôi muốn một công việc tốt.", "exp": "'because' nối hai mệnh đề → Liên từ."}, {"id": 65, "part": "P5", "type": "mcq", "q": "Trong câu 'Minh reads books every night.', thành phần 'books' là:", "options": ["Chủ ngữ (S)", "Động từ (V)", "Tân ngữ (O)", "Tính từ"], "ans": "Tân ngữ (O)", "vi": "Minh đọc sách mỗi tối.", "exp": "'books' nhận tác động trực tiếp của động từ 'reads' → Tân ngữ."}, {"id": 66, "part": "P5", "type": "mcq", "q": "Sắp xếp thành câu hoàn chỉnh: [student / is / a / Hoa / smart]", "options": ["Hoa is a smart student.", "Hoa is smart a student.", "Hoa a smart student is.", "Is Hoa smart student a."], "ans": "Hoa is a smart student.", "vi": "Hoa là một học sinh thông minh.", "exp": "Trật tự: S + be + mạo từ (a) + tính từ (smart) + danh từ (student)."}, {"id": 67, "part": "P5", "type": "mcq", "q": "Sắp xếp thành câu hoàn chỉnh: [every / drink / morning / I / water]", "options": ["I drink water every morning.", "I water drink every morning.", "Every drink I morning water.", "Drink I every morning water."], "ans": "I drink water every morning.", "vi": "Tôi uống nước mỗi buổi sáng.", "exp": "Trật tự chuẩn: S (I) + V (drink) + O (water) + A (every morning)."}, {"id": 68, "part": "P5", "type": "mcq", "q": "Từ nào sau đây là ĐẠI TỪ (Pronoun)?", "options": ["table", "they", "fast", "under"], "ans": "they", "vi": "'they' nghĩa là họ/chúng (đại từ nhân xưng).", "exp": "Đại từ thay thế cho danh từ: I, you, he, she, it, we, they."}, {"id": 69, "part": "P5", "type": "mcq", "q": "Điền mạo từ đúng: 'I eat ___ apple every afternoon.'", "options": ["a", "an", "some", "many"], "ans": "an", "vi": "Tôi ăn một quả táo mỗi buổi chiều.", "exp": "'apple' bắt đầu bằng nguyên âm /æ/ nên dùng 'an'."}, {"id": 70, "part": "P5", "type": "mcq", "q": "Điền giới từ đúng: 'We have an English lesson ___ Monday.'", "options": ["in", "on", "at", "by"], "ans": "on", "vi": "Chúng tôi có tiết tiếng Anh vào thứ Hai.", "exp": "Trước thứ/ngày cụ thể luôn dùng giới từ 'on'."}, {"id": 71, "part": "P5", "type": "mcq", "q": "Điền giới từ đúng: 'I usually wake up ___ 6:30 a.m.'", "options": ["in", "on", "at", "to"], "ans": "at", "vi": "Tôi thường thức dậy lúc 6:30 sáng.", "exp": "Trước mốc giờ cụ thể luôn dùng giới từ 'at'."}, {"id": 72, "part": "P5", "type": "mcq", "q": "Từ 'beautiful' trong cụm 'a beautiful park' thuộc từ loại nào?", "options": ["Danh từ", "Động từ", "Tính từ", "Trạng từ"], "ans": "Tính từ", "vi": "Một công viên xinh đẹp.", "exp": "Bổ nghĩa cho danh từ 'park' và đứng ngay trước nó → Tính từ."}, {"id": 73, "part": "P5", "type": "mcq", "q": "Chọn câu tuân đúng trật tự S + V + O + A:", "options": ["In the gym exercises he every day.", "He exercises every day carefully.", "My brother plays badminton on Sundays.", "Badminton plays my brother on Sundays."], "ans": "My brother plays badminton on Sundays.", "vi": "Anh trai tôi chơi cầu lông vào các ngày Chủ nhật.", "exp": "S (My brother) + V (plays) + O (badminton) + A (on Sundays)."}, {"id": 74, "part": "P6", "type": "write", "q": "Dịch sang tiếng Anh: 'Tôi là sinh viên và tôi sống ở Hà Nội.'", "sample": "I am a student, and I live in Hanoi.", "vi": "Tôi là sinh viên và tôi sống ở Hà Nội.", "hint": "Gợi ý: student / live in / không dùng 'am live'", "exp": "Kết hợp 'to be' (am a student) và hiện tại đơn (live in Hanoi)."}, {"id": 75, "part": "P6", "type": "write", "q": "Dịch sang tiếng Anh: 'Cô ấy không uống cà phê vào buổi tối.'", "sample": "She doesn't drink coffee in the evening.", "vi": "Cô ấy không uống cà phê vào buổi tối.", "hint": "Gợi ý: doesn't + V / in the evening", "exp": "Phủ định ngôi 3 số ít: doesn't drink."}, {"id": 76, "part": "P6", "type": "write", "q": "Dịch sang tiếng Anh: 'Bạn có thích nghe nhạc không?'", "sample": "Do you like listening to music?", "vi": "Bạn có thích nghe nhạc không?", "hint": "Gợi ý: Do you like + V-ing?", "exp": "Câu hỏi hiện tại đơn dùng trợ động từ 'Do'; sau 'like' dùng 'listening to music'."}, {"id": 77, "part": "P6", "type": "write", "q": "Dịch sang tiếng Anh: 'Bố mẹ tôi luôn thức dậy sớm.'", "sample": "My parents always wake up early.", "vi": "Bố mẹ tôi luôn thức dậy sớm.", "hint": "Gợi ý: parents / always / wake up early", "exp": "'always' đứng trước động từ thường 'wake up'."}, {"id": 78, "part": "P6", "type": "write", "q": "Dịch sang tiếng Anh: 'Hôm nay anh ấy rất bận nhưng anh ấy vẫn vui.'", "sample": "He is very busy today, but he is still happy.", "vi": "Hôm nay anh ấy rất bận nhưng anh ấy vẫn vui.", "hint": "Gợi ý: busy / but / happy (nhớ đủ 'is')", "exp": "Không được bỏ quên động từ 'is' trước tính từ 'busy' và 'happy'."}, {"id": 79, "part": "P6", "type": "write", "q": "Dịch sang tiếng Anh: 'Tôi có một người bạn thân ở trường.'", "sample": "I have a best friend at school.", "vi": "Tôi có một người bạn thân ở trường.", "hint": "Gợi ý: have / best friend / at school", "exp": "Dùng 'at school' và tính từ 'best' trước danh từ 'friend'."}, {"id": 80, "part": "P6", "type": "write", "q": "Dịch sang tiếng Anh: 'Lớp học bắt đầu lúc 8 giờ đúng.'", "sample": "The class starts at 8 o'clock sharp.", "vi": "Lớp học bắt đầu lúc 8 giờ đúng.", "hint": "Gợi ý: start(s) / at 8 o'clock", "exp": "Hoặc: 'The class starts on time at 8 a.m.' — nhớ thêm 's' vào 'starts'."}, {"id": 81, "part": "P6", "type": "write", "q": "Dịch sang tiếng Anh: 'Sở thích của tôi là tập thể dục và đọc sách.'", "sample": "My hobbies are exercising and reading books.", "vi": "Sở thích của tôi là tập thể dục và đọc sách.", "hint": "Gợi ý: My hobbies are ... (số nhiều) / hoặc My hobby is ...", "exp": "Vì có 2 sở thích nên dùng số nhiều 'My hobbies are...'."}];
+    const ROADMAP = [{"month": "Tháng 1 (Ngày 1–30): Lấy gốc Âm & Câu đơn", "goal": "Thuộc 44 âm IPA, 300 từ nền tảng và viết chắc câu S + V (+ O/C/A).", "weeks": ["Tuần 1: Động từ To Be, đại từ, 12 nguyên âm đơn & tự giới thiệu bản thân.", "Tuần 2: Thì Hiện tại đơn, câu hỏi Do/Does & 8 nguyên âm đôi.", "Tuần 3: Danh từ số ít/nhiều, mạo từ a/an/the, There is/are & 12 phụ âm đầu.", "Tuần 4: Giới từ in/on/at, từ loại, 12 phụ âm sau & ôn tập 30 phút nghe-chép chính tả."]}, {"month": "Tháng 2 (Ngày 31–60): Nghe hiểu ý chính & Đoạn văn ngắn", "goal": "Nghe hiểu hội thoại chậm (VOA/BBC) và tự viết đoạn 5–8 câu rõ ràng.", "weeks": ["Tuần 5: Hiện tại tiếp diễn & phân biệt với Hiện tại đơn.", "Tuần 6: Quá khứ đơn (regular & irregular verbs) — kể lại một ngày của bạn.", "Tuần 7: Cách dùng will / be going to để nói kế hoạch tương lai.", "Tuần 8: Liên từ nối câu (and, but, so, because) & luyện nghe 15 phút mỗi ngày."]}, {"month": "Tháng 3 (Ngày 61–90): Phản xạ, Ghi chú & Tự tin giao tiếp", "goal": "Nghe lấy ý chính + từ khóa, nói trôi chảy 1–2 phút và viết bài ngắn mạch lạc.", "weeks": ["Tuần 9: Quá khứ tiếp diễn & cách kể chuyện có mở đầu - diễn biến - kết thúc.", "Tuần 10: Hiện tại hoàn thành (trải nghiệm: have/has + V3/ed, for/since).", "Tuần 11: So sánh hơn/nhất, động từ khuyết thiếu (can/should/must).", "Tuần 12: Tổng ôn 3 kỹ năng Nghe–Nói–Viết & tự làm bài kiểm tra tổng hợp."]}];
+
+    const STORAGE_KEY = "lgta_day1_state_v1";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            answers: parsed.answers || {},
+            translations: parsed.translations || {},
+            selfChecks: parsed.selfChecks || {},
+            knownWords: parsed.knownWords || [],
+            checkedWeeks: parsed.checkedWeeks || []
+          };
+        }
+      } catch (e) {}
+      return { answers: {}, translations: {}, selfChecks: {}, knownWords: [], checkedWeeks: [] };
+    }
+
+    let state = loadState();
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Trình duyệt này chưa hỗ trợ đọc âm thanh.");
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "en-US";
+        utter.rate = 0.88;
+        const voices = window.speechSynthesis.getVoices();
+        const enVoice = voices.find(v => /en[-_]US/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
+        if (enVoice) utter.voice = enVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        showToast("Không phát được âm thanh. Thử mở bằng Chrome/Safari.");
+      }
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + tab).classList.add("active");
+      document.querySelector('.nav-btn[data-tab="' + tab + '"]').classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* --- FLASHCARDS --- */
+    let cardOrder = FLASHCARDS.map((_, i) => i);
+    let cardIdx = 0;
+
+    function renderFlashcard() {
+      const realIdx = cardOrder[cardIdx];
+      const item = FLASHCARDS[realIdx];
+      document.getElementById("flashCard").classList.remove("flipped");
+      document.getElementById("fcPos").textContent = item.pos;
+      document.getElementById("fcWord").textContent = item.word;
+      document.getElementById("fcIpa").textContent = item.ipa;
+      document.getElementById("fcVi").textContent = item.vi;
+      document.getElementById("fcEx").textContent = item.ex;
+      document.getElementById("fcExVi").textContent = item.ex_vi;
+      document.getElementById("flashCount").textContent = `${cardIdx + 1} / ${FLASHCARDS.length} · ${state.knownWords.length} đã thuộc`;
+
+      const known = state.knownWords.includes(item.word);
+      const btn = document.getElementById("markKnownBtn");
+      btn.textContent = known ? "✓ Đã thuộc (bỏ dấu)" : "✓ Đánh dấu đã thuộc";
+      btn.className = known ? "btn btn-ok" : "btn btn-soft";
+
+      const chips = document.getElementById("wordChips");
+      chips.innerHTML = cardOrder.map((idx, pos) => {
+        const w = FLASHCARDS[idx].word;
+        const cls = ["word-chip"];
+        if (state.knownWords.includes(w)) cls.push("done");
+        if (pos === cardIdx) cls.push("current");
+        return `<button class="${cls.join(" ")}" onclick="jumpCard(${pos})">${w}</button>`;
+      }).join("");
+    }
+    function flipCard() { document.getElementById("flashCard").classList.toggle("flipped"); }
+    function nextCard() { cardIdx = (cardIdx + 1) % cardOrder.length; renderFlashcard(); }
+    function prevCard() { cardIdx = (cardIdx - 1 + cardOrder.length) % cardOrder.length; renderFlashcard(); }
+    function jumpCard(pos) { cardIdx = pos; renderFlashcard(); }
+    function shuffleCards() {
+      for (let i = cardOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [cardOrder[i], cardOrder[j]] = [cardOrder[j], cardOrder[i]];
+      }
+      cardIdx = 0;
+      renderFlashcard();
+      showToast("Đã trộn 25 thẻ từ vựng!");
+    }
+    function toggleKnownCard() {
+      const word = FLASHCARDS[cardOrder[cardIdx]].word;
+      if (state.knownWords.includes(word)) {
+        state.knownWords = state.knownWords.filter(w => w !== word);
+      } else {
+        state.knownWords.push(word);
+      }
+      saveState();
+      renderFlashcard();
+    }
+    function speakCurrentWord() { speakText(FLASHCARDS[cardOrder[cardIdx]].word); }
+    function speakCurrentExample() { speakText(FLASHCARDS[cardOrder[cardIdx]].ex); }
+
+    /* --- QUIZ (81 EXERCISES) --- */
+    let activePart = "ALL";
+    const PART_LABELS = {
+      P1: "P1 · To Be",
+      P2: "P2 · Hiện tại đơn",
+      P3: "P3 · Sửa lỗi",
+      P4: "P4 · Điền từ",
+      P5: "P5 · Từ loại & Trật tự",
+      P6: "P6 · Dịch Việt–Anh"
+    };
+
+    function norm(s) {
+      return (s || "").toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, " ").replace(/[.!?]+$/g, "").trim();
+    }
+
+    function isCorrect(ex, val) {
+      if (ex.type === "mcq") return val === ex.ans;
+      if (ex.type === "fill") {
+        const n = norm(val);
+        return ex.ans.some(a => norm(a) === n);
+      }
+      if (ex.type === "write") {
+        return state.selfChecks[ex.id] === "pass";
+      }
+      return false;
+    }
+
+    function isAttempted(ex) {
+      if (ex.type === "write") return !!state.selfChecks[ex.id];
+      return state.answers[ex.id] !== undefined && String(state.answers[ex.id]).trim() !== "";
+    }
+
+    function updateStats() {
+      let done = 0, correct = 0;
+      EXERCISES.forEach(ex => {
+        if (isAttempted(ex)) {
+          done++;
+          if (isCorrect(ex, state.answers[ex.id])) correct++;
+        }
+      });
+      document.getElementById("headerStats").textContent = `${done}/81 câu · ${correct} đúng`;
+      document.getElementById("progressBar").style.width = `${Math.round((done / 81) * 100)}%`;
+    }
+
+    function setFilter(part) {
+      activePart = part;
+      document.querySelectorAll(".filter-pill").forEach(b => b.classList.toggle("active", b.dataset.part === part));
+      renderQuiz();
+    }
+
+    function escHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderQuiz() {
+      const list = activePart === "ALL" ? EXERCISES : EXERCISES.filter(e => e.part === activePart);
+      const wrap = document.getElementById("quizContainer");
+      wrap.innerHTML = list.map(ex => {
+        const ansVal = state.answers[ex.id] ?? "";
+        const transVal = state.translations[ex.id] ?? "";
+        const attempted = isAttempted(ex);
+        const ok = attempted && isCorrect(ex, ansVal);
+        const cardCls = ["q-card", attempted ? (ok ? "correct" : "wrong") : ""].join(" ");
+
+        let bodyHtml = "";
+        if (ex.type === "mcq") {
+          bodyHtml = `<div class="opt-grid">` + ex.options.map(opt => {
+            let cls = "opt-btn";
+            if (attempted) {
+              if (opt === ansVal && opt === ex.ans) cls += " selected-ok";
+              else if (opt === ansVal && opt !== ex.ans) cls += " selected-bad";
+              else if (opt === ex.ans && ansVal !== ex.ans) cls += " reveal-ok";
+            }
+            const safeOpt = escHtml(opt);
+            const jsOpt = JSON.stringify(opt).replace(/"/g, "&quot;");
+            return `<button class="${cls}" onclick="pickMcq(${ex.id}, ${jsOpt})">${safeOpt}</button>`;
+          }).join("") + `</div>`;
+        } else if (ex.type === "fill") {
+          bodyHtml = `
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input class="input-box" style="flex:1;min-width:180px;" id="fill-${ex.id}" placeholder="Gõ đáp án (${escHtml(ex.hint)})..." value="${escHtml(ansVal)}" onkeydown="if(event.key==='Enter') checkFill(${ex.id})" />
+              <button class="btn btn-primary" onclick="checkFill(${ex.id})">Kiểm tra</button>
+            </div>`;
+        } else {
+          const sc = state.selfChecks[ex.id] || "";
+          bodyHtml = `
+            <textarea class="input-box" rows="2" id="write-${ex.id}" placeholder="Viết câu tiếng Anh của bạn tại đây (${escHtml(ex.hint)})..." oninput="saveWrite(${ex.id}, this.value)">${escHtml(ansVal)}</textarea>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+              <button class="btn btn-soft btn-sm" onclick="toggleSample(${ex.id})">👁 Xem câu mẫu & giải thích</button>
+              <button class="btn btn-sm ${sc==='pass'?'btn-ok':''}" onclick="markWrite(${ex.id},'pass')">✓ Đạt</button>
+              <button class="btn btn-sm" style="${sc==='fail'?'background:#fee2e2;border-color:#ef4444;color:#991b1b;':''}" onclick="markWrite(${ex.id},'fail')">✗ Cần sửa</button>
+              <button class="btn btn-sm" onclick="speakSample(${ex.id})">🔊 Nghe câu mẫu</button>
+            </div>`;
+        }
+
+        let fbHtml = "";
+        if (ex.type !== "write" && attempted) {
+          fbHtml = `<div class="feedback show ${ok ? 'ok' : 'bad'}">
+            <b>${ok ? '✓ Chính xác!' : '✗ Chưa đúng.'}</b>
+            ${!ok ? ` Đáp án đúng: <b>${escHtml(Array.isArray(ex.ans) ? ex.ans[0] : ex.ans)}</b>.` : ""}
+            <div style="margin-top:3px;">${escHtml(ex.exp)}</div>
+          </div>`;
+        } else if (ex.type === "write") {
+          fbHtml = `<div class="feedback info ${state.selfChecks[ex.id] ? 'show' : ''}" id="sample-${ex.id}">
+            <b>Câu mẫu:</b> ${escHtml(ex.sample)}<br/>
+            <span style="font-size:0.82rem;">${escHtml(ex.exp)}</span>
+          </div>`;
+        }
+
+        return `
+        <div class="${cardCls}" id="qcard-${ex.id}">
+          <div class="q-head">
+            <span class="q-badge">Câu ${ex.id} · ${PART_LABELS[ex.part]}</span>
+            ${ex.type !== 'write' ? `<button class="btn btn-sm" onclick="speakQuestion(${ex.id})" title="Nghe câu tiếng Anh">🔊</button>` : ""}
+          </div>
+          <div class="q-text">${escHtml(ex.q)}</div>
+          ${bodyHtml}
+          ${fbHtml}
+          ${ex.type !== 'write' ? `
+          <div class="trans-wrap">
+            <div class="trans-label">
+              <span>🇻🇳 Tự dịch sang tiếng Việt (tự lưu):</span>
+              <button class="btn btn-sm" style="padding:2px 8px;min-height:26px;font-size:0.74rem;" onclick="toggleViRef(${ex.id})">Hiện bản dịch mẫu</button>
+            </div>
+            <input class="trans-input" placeholder="Gõ nghĩa tiếng Việt của câu này..." value="${escHtml(transVal)}" oninput="saveTrans(${ex.id}, this.value)" />
+            <div class="vi-ref" id="viref-${ex.id}"><b>Gợi ý dịch:</b> ${escHtml(ex.vi)}</div>
+          </div>` : ""}
+        </div>`;
+      }).join("");
+      updateStats();
+    }
+
+    function pickMcq(id, opt) {
+      state.answers[id] = opt;
+      saveState();
+      renderQuiz();
+    }
+    function checkFill(id) {
+      const el = document.getElementById("fill-" + id);
+      if (!el) return;
+      state.answers[id] = el.value.trim();
+      saveState();
+      renderQuiz();
+    }
+    function saveWrite(id, val) {
+      state.answers[id] = val;
+      saveState();
+    }
+    function markWrite(id, status) {
+      state.selfChecks[id] = status;
+      saveState();
+      renderQuiz();
+    }
+    function toggleSample(id) {
+      const el = document.getElementById("sample-" + id);
+      if (el) el.classList.toggle("show");
+    }
+    function toggleViRef(id) {
+      const el = document.getElementById("viref-" + id);
+      if (el) el.classList.toggle("show");
+    }
+    function saveTrans(id, val) {
+      state.translations[id] = val;
+      saveState();
+    }
+    function speakQuestion(id) {
+      const ex = EXERCISES.find(e => e.id === id);
+      if (!ex) return;
+      let txt = ex.type === "mcq" ? ex.q.replace("___", ex.ans) : ex.q.replace("___", ex.ans[0]);
+      if (ex.part === "P3") txt = ex.ans;
+      if (ex.part === "P5") txt = ex.q;
+      speakText(txt.replace(/\(.*?\)/g, ""));
+    }
+    function speakSample(id) {
+      const ex = EXERCISES.find(e => e.id === id);
+      if (ex && ex.sample) speakText(ex.sample);
+    }
+
+    function copyReport() {
+      let done = 0, correct = 0;
+      const wrongIds = [];
+      EXERCISES.forEach(ex => {
+        if (isAttempted(ex)) {
+          done++;
+          if (isCorrect(ex, state.answers[ex.id])) correct++;
+          else wrongIds.push(ex.id);
+        }
+      });
+      const p6 = EXERCISES.filter(e => e.part === "P6" && state.answers[e.id]).map(e => `• Câu ${e.id}: ${state.answers[e.id]}`).join("\n");
+      const text = `BÁO CÁO NGÀY 1 — LẤY GỐC TIẾNG ANH 90 NGÀY\nĐã làm: ${done}/81 câu\nĐúng: ${correct}/${done || 0} câu\nFlashcard đã thuộc: ${state.knownWords.length}/25 từ\nCâu cần ôn lại: ${wrongIds.length ? wrongIds.join(", ") : "Không có"}${p6 ? "\n\nBài dịch Phần 6:\n" + p6 : ""}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("Đã copy kết quả để gửi lại!"))
+          .catch(() => prompt("Copy đoạn dưới để gửi lại:", text));
+      } else {
+        prompt("Copy đoạn dưới để gửi lại:", text);
+      }
+    }
+
+    function resetProgress() {
+      if (!confirm("Xóa toàn bộ bài làm và tiến độ hiện tại để làm lại từ đầu?")) return;
+      state = { answers: {}, translations: {}, selfChecks: {}, knownWords: [], checkedWeeks: [] };
+      saveState();
+      renderFlashcard();
+      renderQuiz();
+      renderRoadmap();
+      showToast("Đã đặt lại toàn bộ tiến độ.");
+    }
+
+    /* --- IPA --- */
+    function renderIPA() {
+      document.getElementById("ipaContainer").innerHTML = IPA_GROUPS.map(g => `
+        <div class="card">
+          <h2>${g.title}</h2>
+          <div class="ipa-grid">
+            ${g.items.map(it => `
+              <button class="ipa-tile" onclick="speakText('${it.word}')">
+                <div class="ipa-sym">/${it.sym}/</div>
+                <div class="ipa-word">${it.word} 🔊</div>
+                <div class="ipa-wipa">${it.w_ipa}</div>
+                <div class="ipa-vi">${it.vi}</div>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    /* --- ROADMAP --- */
+    function renderRoadmap() {
+      document.getElementById("roadmapContainer").innerHTML = ROADMAP.map((m, mi) => `
+        <div class="card">
+          <h2>${m.month}</h2>
+          <div style="font-size:0.86rem;color:var(--muted);margin-bottom:10px;">🎯 <b>Mục tiêu:</b> ${m.goal}</div>
+          ${m.weeks.map((w, wi) => {
+            const key = `${mi}-${wi}`;
+            const chk = state.checkedWeeks.includes(key);
+            return `<label class="week-item ${chk ? 'checked' : ''}">
+              <input type="checkbox" ${chk ? 'checked' : ''} onchange="toggleWeek('${key}')" />
+              <span>${w}</span>
+            </label>`;
+          }).join("")}
+        </div>
+      `).join("");
+    }
+    function toggleWeek(key) {
+      if (state.checkedWeeks.includes(key)) state.checkedWeeks = state.checkedWeeks.filter(k => k !== key);
+      else state.checkedWeeks.push(key);
+      saveState();
+      renderRoadmap();
+    }
+
+    // Init
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => {};
+    }
+    renderFlashcard();
+    renderQuiz();
+    renderIPA();
+    renderRoadmap();
+  </script>
+</body>
+</html>
